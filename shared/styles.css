@@ -1,0 +1,190 @@
+/* ============================================================
+   SHARED BASE STYLES
+   Used across all ViBE/GHL migrated sites.
+   Site-specific overrides go in sites/{site}/styles.css
+   ============================================================ */
+
+/* ---------- Google Fonts ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,300;1,400;1,700&family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+
+/* ---------- Reset ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-content, 'Open Sans', sans-serif);
+  color: var(--color-text, #000000);
+  background-color: var(--color-white, #ffffff);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+/* ---------- Global CSS Variables (defaults — overridden per site) ---------- */
+:root {
+  /* Fonts */
+  --font-headline: 'Lato', sans-serif;
+  --font-content: 'Open Sans', sans-serif;
+
+  /* Base palette */
+  --color-white:       #ffffff;
+  --color-black:       #000000;
+  --color-transparent: transparent;
+  --color-overlay:     rgba(0, 0, 0, 0.5);
+
+  /* Extended palette (GHL defaults) */
+  --color-gray:        #cbd5e0;
+  --color-red:         #e93d3d;
+  --color-orange:      #f6ad55;
+  --color-yellow:      #faf089;
+  --color-green:       #9ae6b4;
+  --color-teal:        #81e6d9;
+  --color-malibu:      #63b3ed;
+  --color-indigo:      #757bbd;
+  --color-purple:      #d6bcfa;
+  --color-pink:        #fbb6ce;
+  --color-blue:        #188bf6;
+
+  /* Text / link defaults */
+  --color-text:        #000000;
+  --color-link:        #188bf6;
+
+  /* Layout */
+  --max-width:         1170px;
+  --section-padding-v: 80px;
+  --section-padding-v-mobile: 40px;
+
+  /* Transitions */
+  --transition-base: 0.25s ease;
+}
+
+/* ---------- Shared layout helpers ---------- */
+.site-section {
+  width: 100%;
+  position: relative;
+}
+
+.site-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+  width: 100%;
+}
+
+.site-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  width: 100%;
+}
+
+.site-col {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- Buttons ---------- */
+.site-btn {
+  display: inline-block;
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: 25px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  border: 3px solid;
+  border-radius: 20px;
+  padding: 20px 30px;
+  line-height: 1.2;
+  transition: transform var(--transition-base), box-shadow var(--transition-base), background-color var(--transition-base);
+  background: none;
+}
+
+.site-btn-sm {
+  font-size: 20px;
+  font-weight: 700;
+  padding: 15px 20px;
+  border-radius: 15px;
+}
+
+/* ---------- Button animations ---------- */
+@keyframes buttonRocking {
+  0%, 100% { transform: rotate(0deg); }
+  20%       { transform: rotate(-2deg); }
+  40%       { transform: rotate(2deg); }
+  60%       { transform: rotate(-1.5deg); }
+  80%       { transform: rotate(1.5deg); }
+}
+
+@keyframes buttonPulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(114, 197, 221, 0.4); }
+  50%       { box-shadow: 0 0 0 10px rgba(114, 197, 221, 0); }
+}
+
+@keyframes buttonElevate {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-3px); }
+}
+
+.btn-rocking {
+  animation: buttonRocking 1.2s ease-in-out infinite;
+}
+
+.btn-pulse-glow {
+  animation: buttonPulseGlow 1.8s ease-in-out infinite;
+}
+
+.btn-elevate {
+  animation: buttonElevate 1.5s ease-in-out infinite;
+}
+
+/* ---------- Entrance animations ---------- */
+@keyframes zoomIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.animate-zoom-in {
+  animation: zoomIn 0.5s ease forwards;
+}
+
+/* ---------- Visibility helpers ---------- */
+.desktop-only { display: block; }
+.mobile-only  { display: none; }
+
+@media (max-width: 480px) {
+  .desktop-only { display: none !important; }
+  .mobile-only  { display: block !important; }
+}
+
+/* ---------- Responsive type scale ---------- */
+@media (max-width: 480px) {
+  .site-btn {
+    font-size: 23px;
+    padding: 15px 20px;
+  }
+  .site-btn-sm {
+    font-size: 20px;
+    padding: 12px 16px;
+  }
+}
